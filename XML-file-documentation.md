@@ -1,4 +1,9 @@
-# Data
+# Examples
+[Current XML files](https://github.com/andrew-j-armstrong/SCFusion/tree/master/main/Versions)
+
+# Specification
+
+## Data
 | Subelement | Description |
 | --- | --- |
 | XMLFileVersion | |
@@ -7,7 +12,7 @@
 | MinVersion | Version of the game |
 | [Races](#Race) | List of races in game |
 
-# Race
+## Race
 | Subelement | Description |
 | --- | --- |
 | Name | |
