@@ -18,7 +18,7 @@
 | Name | |
 | [BuildingStatuses](#BuildingStatus) | |
 | [Buildings](#Building) | |
-| Units | |
+| [Units](#Unit) | |
 | Research | |
 | Commands | Commands that can be issued to this race |
 | Targets | Targets available for this race |
@@ -47,7 +47,7 @@ Example:
 | IsBase | `True` if building represents a base |
 | IsGeyserBuilding | `True` if building produces Gas |
 | StartingEnergy | Quantity of energy when building is finished or when game starts |
-| MaxEnergy | Maximum quantity of energy that the building can have |
+| MaxEnergy | Maximum quantity of energy that this building can have |
 | EnergyRechargeRate | Quantity of energy recharged each second |
 | GameStartCount | Number of buildings of this kind at the start of the game |
 | GameStartLarvaeCount | Number of larvae at the start of the game |
@@ -57,3 +57,19 @@ Example:
 | LarvaeSpawnTime | Number of seconds it takes to spawn one larva |
 | GameStartStatus | Status of the building at the start of the game |
 | DoubleQueue | `True` if this building has a double production queue |
+
+## Unit
+| Subelement | Description |
+| --- | --- |
+| Name | |
+| ProvidedSupply | Number of supply units provided |
+| SupplyCost | Number of supply units taken up |
+| IsWorker | `True` if this a worker unit (counts towards minerals/gas income) |
+| IsUnique | `True` if the player can have only one of this kind |
+| StartingEnergy | Quantity of starting energy when unit is finished |
+| MaxEnergy | Maximum quantity of energy that this unit can have |
+| EnergyRechargeRate | Quantity of energy recharged each second |
+| GameStartCount | Number of units of this kind at the start of the game |
+| MineralIncomeRate | Quantity of minerals mined each second (does not apply to workers, only MULEs) |
+| ExpirationTime | Number of seconds this unit lives |
+
