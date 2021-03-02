@@ -73,3 +73,9 @@ Example:
 | MineralIncomeRate | Quantity of minerals mined each second (does not apply to workers, only MULEs) |
 | ExpirationTime | Number of seconds this unit lives |
 
+## Research
+| Subelement | Description |
+| --- | --- |
+| Name | Research name |
+| DeprecateResearch | Name of research to deprecate when this research starts |
+
