@@ -16,9 +16,25 @@
 | Subelement | Description |
 | --- | --- |
 | Name | |
-| BuildingStatuses | |
+| [BuildingStatuses](#BuildingStatus) | |
 | Buildings | |
 | Units | |
 | Research | |
 | Commands | Commands that can be issued to this race |
 | Targets | Targets available for this race |
+
+## BuildingStatus
+| Subelement | Description |
+| --- | --- |
+| Name | |
+| ProductionBoostFactor | Production boost factor given by this status |
+| IsVisual| `True` if this status should be drawn in Visual output |
+
+Example:
+```
+<BuildingStatus>
+  <Name>Chrono Boost</Name>
+  <ProductionBoostFactor>1.5</ProductionBoostFactor>
+  <IsVisual>True</IsVisual>
+</BuildingStatus>
+```
