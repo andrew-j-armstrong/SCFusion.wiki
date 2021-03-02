@@ -19,7 +19,7 @@
 | [BuildingStatuses](#BuildingStatus) | |
 | [Buildings](#Building) | |
 | [Units](#Unit) | |
-| Research | |
+| [Research](#Research) | !! The list and the item are both named `Research` |
 | Commands | Commands that can be issued to this race |
 | Targets | Targets available for this race |
 
