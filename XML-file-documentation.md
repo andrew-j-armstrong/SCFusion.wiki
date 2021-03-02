@@ -17,7 +17,7 @@
 | --- | --- |
 | Name | |
 | [BuildingStatuses](#BuildingStatus) | |
-| Buildings | |
+| [Buildings](#Building) | |
 | Units | |
 | Research | |
 | Commands | Commands that can be issued to this race |
@@ -38,3 +38,22 @@ Example:
   <IsVisual>True</IsVisual>
 </BuildingStatus>
 ```
+
+## Building
+| Subelement | Description |
+| --- | --- |
+| Name | |
+| ProvidedSupply | Number of supply units provided |
+| IsBase | `True` if building represents a base |
+| IsGeyserBuilding | `True` if building produces Gas |
+| StartingEnergy | Quantity of energy when building is finished or when game starts |
+| MaxEnergy | Maximum quantity of energy that the building can have |
+| EnergyRechargeRate | Quantity of energy recharged each second |
+| GameStartCount | Number of buildings of this kind at the start of the game |
+| GameStartLarvaeCount | Number of larvae at the start of the game |
+| InitialLarvaeCount | Number of larvae when building is finished |
+| MaxLarvaeSpawningCount | Larvae production is stopped when this larvae count is reached on this building |
+| MaxLarvaeCount| Maximum number of larvae on this building |
+| LarvaeSpawnTime | Number of seconds it takes to spawn one larva |
+| GameStartStatus | Status of the building at the start of the game |
+| DoubleQueue | `True` if this building has a double production queue |
