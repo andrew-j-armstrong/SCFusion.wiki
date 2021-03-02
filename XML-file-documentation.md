@@ -15,7 +15,7 @@
 ## Race
 | Subelement | Description |
 | --- | --- |
-| Name | |
+| Name | Race name |
 | [BuildingStatuses](#BuildingStatus) | |
 | [Buildings](#Building) | |
 | [Units](#Unit) | |
@@ -26,7 +26,7 @@
 ## BuildingStatus
 | Subelement | Description |
 | --- | --- |
-| Name | |
+| Name | Status name |
 | ProductionBoostFactor | Production boost factor given by this status |
 | IsVisual| `True` if this status should be drawn in Visual output |
 
@@ -42,7 +42,7 @@ Example:
 ## Building
 | Subelement | Description |
 | --- | --- |
-| Name | |
+| Name | Building name |
 | ProvidedSupply | Number of supply units provided |
 | IsBase | `True` if building represents a base |
 | IsGeyserBuilding | `True` if building produces Gas |
@@ -61,7 +61,7 @@ Example:
 ## Unit
 | Subelement | Description |
 | --- | --- |
-| Name | |
+| Name | Unit name |
 | ProvidedSupply | Number of supply units provided |
 | SupplyCost | Number of supply units taken up |
 | IsWorker | `True` if this a worker unit (counts towards minerals/gas income) |
