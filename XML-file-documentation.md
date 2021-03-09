@@ -155,6 +155,7 @@ Example:
 | --- | --- |
 | Name | Name of target (unit) |
 | AddUnitCount | Name of unit that counts as target (multiple elements for multiple units) |
+| AddTotalLarvae | If present, adds number of larvae to target |
 | DisplayInResults | `False` if this target must be omitted from results |
 
 Example: 
