@@ -132,6 +132,16 @@ Example:
 | GasCost | Amount of gas spent when ability is triggered |
 | EnergyCost | Amount of energy spent from source building when ability is triggered |
 
+### CancelBuilding command
+| Subelement | Description |
+| --- | --- |
+| Name | Name of command |
+| AvailableToGeneticAlgorithm | `False` if this command should not be directly used |
+| CancelBuildingUnderConstruction | Name of building to cancel |
+| [ProducesWorker](#ProducesWorker) | `True` if cancelling the building refunds one worker |
+| RefundMinerals | Amount of minerals refunded |
+| RefundGas | Amount of gas refunded |
+
 ## BuildingComplete 
 | Attribute | Description |
 | --- | --- |
@@ -182,6 +192,11 @@ Example:
 | Attribute | Description |
 | --- | --- |
 | duration | Number of seconds to wait before status is removed from target building |
+
+## ProducesWorker
+| Attribute | Description |
+| --- | --- |
+| travelTime | Number of seconds to wait before worker starts mining |
 
 ## Target
 | Attribute | Description |
