@@ -1,9 +1,6 @@
-# Examples
-[Current XML files](https://github.com/andrew-j-armstrong/SCFusion/tree/master/main/Versions)
-
 # Specification
 
-## Data
+## <Data>
 | Subelement | Description |
 | --- | --- |
 | XMLFileVersion | |
@@ -20,7 +17,7 @@
 | [Buildings](#Building) | |
 | [Units](#Unit) | |
 | [Research](#Research) | !! The list and the item are both named `Research` |
-| Commands | Commands that can be issued to this race |
+| [Commands](#Command) | Commands that can be issued to this race |
 | [Targets](#Target) | Targets available for this race |
 
 ## BuildingStatus
@@ -79,12 +76,26 @@ Example:
 | Name | Research name |
 | DeprecateResearch | Name of research to deprecate when this research starts |
 
+## Command
+| Attribute | Description |
+| --- | --- |
+| category | possible values: [MoveWorkers](#MoveWorkers-command), [BuildBuilding](#BuildBuilding-command), [BuildingAbility](#BuildingAbility-command), [CancelBuilding](#CancelBuilding-command), [BuildUnit](#BuildUnit-command), [UnitAbility](#UnitAbility-command), [Research](#Research-command), [Sequence](#Sequence-command), [Multi](#Multi-command) |
+
+### MoveWorkers command
+| Subelement | Description |
+| --- | --- |
+| Name | Name of command |
+| AvailableToGeneticAlgorithm | `False` if this command should not be directly used |
+| BuildingRequirement | Name of building required for this command (can be used multiple times) |
+| MoveToGas | `True` means workers move from minerals to gas, `False` means workers move from gas to minerals |
+| WorkerCount | Number of workers moving |
+
 ## Target
 | Attribute | Description |
 | --- | --- |
-| category | possible values: `BuildingCount`, `BuildingAbility`, `BuildingStatus`, `BuildingStatusDuration`, `UnitCount`, `UnitAbility`, `Research` |
+| category | possible values: [BuildingCount](#BuildingCount-target), [BuildingAbility](#BuildingAbility-target), [BuildingStatus](#BuildingStatus-target), [BuildingStatusDuration](#BuildingStatusDuration-target), [UnitCount](#UnitCount-target), [UnitAbility](#UnitAbility-target), [Research](#Research-target) |
 
-### BuildingCount category
+### BuildingCount target
 | Subelement | Description |
 | --- | --- |
 | Name | Name of target (building) |
@@ -102,7 +113,7 @@ Example:
 </Target>
 ```
 
-### BuildingAbility category
+### BuildingAbility target
 | Subelement | Description |
 | --- | --- |
 | Name | Name of target (ability) |
@@ -119,7 +130,7 @@ Example:
 </Target>
 ```
 
-### BuildingStatus category
+### BuildingStatus target
 | Subelement | Description |
 | --- | --- |
 | Name | Name of target (status) |
@@ -134,7 +145,7 @@ Example:
 </Target>
 ```
 
-### BuildingStatusDuration category
+### BuildingStatusDuration target
 | Subelement | Description |
 | --- | --- |
 | Name | Name of target (status) |
@@ -150,7 +161,7 @@ Example:
 </Target>
 ```
 
-### UnitCount category
+### UnitCount target
 | Subelement | Description |
 | --- | --- |
 | Name | Name of target (unit) |
@@ -168,7 +179,7 @@ Example:
 </Target>
 ```
 
-### UnitAbility category
+### UnitAbility target
 | Subelement | Description |
 | --- | --- |
 | Name | Name of target (ability) |
@@ -183,7 +194,7 @@ Example:
 </Target>
 ```
 
-### Research category
+### Research target
 | Subelement | Description |
 | --- | --- |
 | Name | Name of target (research) |
@@ -207,3 +218,6 @@ Example:
 | Attribute | Description |
 | --- | --- |
 | energy | Amount of energy required on the unit |
+
+# Examples
+[Current XML files](https://github.com/andrew-j-armstrong/SCFusion/tree/master/main/Versions)
