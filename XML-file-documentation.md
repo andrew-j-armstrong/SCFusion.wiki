@@ -106,10 +106,46 @@ Example:
 | MineralCost | Amount of minerals spent when starting construction |
 | GasCost | Amount of gas spent when starting construction |
 
+### BuildAbility command
+| Subelement | Description |
+| --- | --- |
+| Name | Name of command |
+| AvailableToGeneticAlgorithm | `False` if this command should not be directly used |
+| IsAutoCastAbility | `True` if ability is auto-casted |
+| BuildingRequirement | Name of building required for this command (can be used multiple times) |
+| ResearchRequirement | Name of research required for this command (can be used multiple times) |
+| [SourceBuilding](#SourceBuilding) | Name of building applying this ability |
+| RequiresSourceBuildingStatus | Name of status the source building must have (can be used multiple times) |
+| RequiresSourceBuildingStatusAbsent | Name of status the source building must not have (can be used multiple times) |
+| [TargetBuilding](#TargetBuilding) | Name of building having this ability applied |
+| CanTargetSelf | `True` if ability can be applied to self; otherwise can only be applied to other buildings (of the same kind or not) |
+| RequiresTargetBuildingStatusAbsent | Name of status the target building must not have (can be used multiple times) |
+| [MorphSourceBuilding](#MorphSourceBuilding) | Name of building replacing the source building |
+| [MorphTargetBuilding](#MorphTargetBuilding) | Name of building replacing the target building |
+| [BuildingComplete](#BuildingComplete) | Name of building to be constructed |
+| [UnitComplete](#UnitComplete) | Name of unit spawned by this ability |
+| RemovesSourceBuildingStatus | Name of status to remove from source building (can be used multiple times) |
+| [AppliesSourceBuildingStatus](#AppliesSourceBuildingStatus) | Name of status to apply to source building (can be used multiple times) |
+| [AppliesTargetBuildingStatus](#AppliesTargetBuildingStatus) | Name of status to apply to target building (can be used multiple times) |
+| [SpawnBase](#SpawnBase) | `True` if the building must be considered a base when finished |
+| MineralCost | Amount of minerals spent when ability is triggered |
+| GasCost | Amount of gas spent when ability is triggered |
+| EnergyCost | Amount of energy spent from source building when ability is triggered |
+
 ## BuildingComplete 
 | Attribute | Description |
 | --- | --- |
-| time | Number of seconds to wait before building is finished |
+| time | Number of seconds to wait before building spawned |
+
+## UnitComplete
+| Attribute | Description |
+| --- | --- |
+| time | Number of seconds to wait before unit is spawned |
+
+## SourceBuilding
+| Attribute | Description |
+| --- | --- |
+| energy | Amount of energy spent from source building |
 
 ## TargetBuilding
 | Attribute | Description |
@@ -125,6 +161,27 @@ Example:
 | Attribute | Description |
 | --- | --- |
 | time | Number of seconds to wait before base is spawned |
+
+## MorphSourceBuilding
+| Attribute | Description |
+| --- | --- |
+| time | Number of seconds to wait before source building is replaced |
+
+## MorphTargetBuilding
+| Attribute | Description |
+| --- | --- |
+| time | Number of seconds to wait before target building is replaced |
+
+## AppliesSourceBuildingStatus
+| Attribute | Description |
+| --- | --- |
+| delay | Number of seconds to wait before status is applied to source building |
+| duration | Number of seconds to wait before status is removed from source building (starts after `delay`) |
+
+## AppliesTargetBuildingStatus
+| Attribute | Description |
+| --- | --- |
+| duration | Number of seconds to wait before status is removed from target building |
 
 ## Target
 | Attribute | Description |
