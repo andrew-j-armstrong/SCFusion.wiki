@@ -1,6 +1,6 @@
 # Specification
 
-## <Data>
+## Data
 | Subelement | Description |
 | --- | --- |
 | XMLFileVersion | |
