@@ -189,6 +189,14 @@ Example:
 | Research | Name of research that counts as target (multiple elements for multiple research) |
 | DisplayInResults | `False` if this target must be omitted from results |
 
+Example:
+```
+<Target category="Research">
+  <Name>Stimpack</Name>
+  <Research>Stimpack</Research>
+</Target>
+```
+
 ## RequireBuildingStatus
 | Attribute | Description |
 | --- | --- |
