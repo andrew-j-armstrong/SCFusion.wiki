@@ -90,6 +90,42 @@ Example:
 | MoveToGas | `True` means workers move from minerals to gas, `False` means workers move from gas to minerals |
 | WorkerCount | Number of workers moving |
 
+### BuildBuilding command
+| Subelement | Description |
+| --- | --- |
+| Name | Name of command |
+| AvailableToGeneticAlgorithm | `False` if this command should not be directly used |
+| BuildingRequirement | Name of building required for this command (can be used multiple times) |
+| InitialBuildingStatus | Name of status to be applied to building after it's finished (can be used multiple times) |
+| [BuildingComplete](#BuildingComplete) | Name of building to be constructed |
+| [TargetBuilding](#TargetBuilding) | Name of the second building involved in ability |
+| WorkerTravelTime | Number of seconds the worker is taken off minerals |
+| [OccupyWorker](#OccupyWorker) | `True` if worker is taken off minerals while the building is constructed |
+| ConsumeWorker | `True` if worker is consumed when building is finished |
+| [SpawnBase](#SpawnBase) | `True` if the building must be considered a base when finished |
+| MineralCost | Amount of minerals spent when starting construction |
+| GasCost | Amount of gas spent when starting construction |
+
+## BuildingComplete 
+| Attribute | Description |
+| --- | --- |
+| time | Number of seconds to wait before building is finished |
+
+## TargetBuilding
+| Attribute | Description |
+| --- | --- |
+| consume | `True` if target building is consumed when constructed building is finished |
+
+## OccupyWorker
+| Attribute | Description |
+| --- | --- |
+| time | Number of seconds the worker is taken off minerals |
+
+## SpawnBase
+| Attribute | Description |
+| --- | --- |
+| time | Number of seconds to wait before base is spawned |
+
 ## Target
 | Attribute | Description |
 | --- | --- |
