@@ -106,7 +106,7 @@ Example:
 | MineralCost | Amount of minerals spent when starting construction |
 | GasCost | Amount of gas spent when starting construction |
 
-### BuildAbility command
+### BuildingAbility command
 | Subelement | Description |
 | --- | --- |
 | Name | Name of command |
