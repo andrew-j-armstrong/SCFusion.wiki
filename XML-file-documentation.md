@@ -130,7 +130,7 @@ Example:
 | [SpawnBase](#SpawnBase) | `True` if the building must be considered a base when finished |
 | MineralCost | Amount of minerals spent when ability is triggered |
 | GasCost | Amount of gas spent when ability is triggered |
-| EnergyCost | Amount of energy spent from source building when ability is triggered |
+| EnergyCost | Amount of energy spent from source building when ability is triggered (overrides energy cost specified on `SourceBuilding`) |
 
 ### CancelBuilding command
 | Subelement | Description |
@@ -142,6 +142,21 @@ Example:
 | RefundMinerals | Amount of minerals refunded |
 | RefundGas | Amount of gas refunded |
 
+### BuildUnit command
+| Subelement | Description |
+| --- | --- |
+| Name | Name of command |
+| AvailableToGeneticAlgorithm | `False` if this command should not be directly used |
+| BuildingRequirement | Name of building required for this command (can be used multiple times) |
+| ResearchRequirement | Name of research required for this command (can be used multiple times) |
+| [SourceBuilding](#SourceBuilding) | Name of building spawning this unit |
+| RequiresSourceBuildingStatusAbsent | Name of status the source building must not have (can be used multiple times) |
+| ConsumesLarva | `True` if larva is consumed when unit production starts |
+| [UnitComplete](#UnitComplete) | Name of unit spawned |
+| [AppliesSourceBuildingStatus](#AppliesSourceBuildingStatus) | Name of status to apply to source building (can be used multiple times) |
+| MineralCost | Amount of minerals spent when unit production starts |
+| GasCost | Amount of gas spent when unit production starts |
+
 ## BuildingComplete 
 | Attribute | Description |
 | --- | --- |
@@ -151,6 +166,7 @@ Example:
 | Attribute | Description |
 | --- | --- |
 | time | Number of seconds to wait before unit is spawned |
+| occupiesSourceBuilding | `True` if source building can modify unit production time (only for BuildUnit command) |
 
 ## SourceBuilding
 | Attribute | Description |
@@ -185,7 +201,7 @@ Example:
 ## AppliesSourceBuildingStatus
 | Attribute | Description |
 | --- | --- |
-| delay | Number of seconds to wait before status is applied to source building |
+| delay | Number of seconds to wait before status is applied to source building (only for BuildingAbility command) |
 | duration | Number of seconds to wait before status is removed from source building (starts after `delay`) |
 
 ## AppliesTargetBuildingStatus
