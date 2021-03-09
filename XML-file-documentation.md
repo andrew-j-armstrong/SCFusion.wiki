@@ -21,7 +21,7 @@
 | [Units](#Unit) | |
 | [Research](#Research) | !! The list and the item are both named `Research` |
 | Commands | Commands that can be issued to this race |
-| Targets | Targets available for this race |
+| [Targets](#Target) | Targets available for this race |
 
 ## BuildingStatus
 | Subelement | Description |
@@ -79,3 +79,122 @@ Example:
 | Name | Research name |
 | DeprecateResearch | Name of research to deprecate when this research starts |
 
+## Target
+| Attribute | Description |
+| --- | --- |
+| category | possible values: `BuildingCount`, `BuildingAbility`, `BuildingStatus`, `BuildingStatusDuration`, `UnitCount`, `UnitAbility`, `Research` |
+
+### BuildingCount category
+| Subelement | Description |
+| --- | --- |
+| Name | Name of target (building) |
+| AddBuildingCount | Name of building that counts as target (multiple elements for multiple buildings) |
+| DisplayInResults | `False` if this target must be omitted from results |
+
+Example:
+```
+<Target category="BuildingCount">
+  <Name>Barracks</Name>
+  <AddBuildingCount>Barracks</AddBuildingCount>
+  <AddBuildingCount>Barracks With Reactor</AddBuildingCount>
+  <AddBuildingCount>Barracks With Tech Lab</AddBuildingCount>
+  <AddBuildingCount>Flying Barracks</AddBuildingCount>
+</Target>
+```
+
+### BuildingAbility category
+| Subelement | Description |
+| --- | --- |
+| Name | Name of target (ability) |
+| SourceBuilding | Name of source building |
+| EnergyRequired | Amount of energy required for the ability |
+| DisplayInResults | `False` if this target must be omitted from results |
+
+Example:
+```
+<Target category="BuildingAbility">
+  <Name>Scanner Sweeps Available</Name>
+  <SourceBuilding>Orbital Command</SourceBuilding>
+  <EnergyRequired>50</EnergyRequired>
+</Target>
+```
+
+### BuildingStatus category
+| Subelement | Description |
+| --- | --- |
+| Name | Name of target (status) |
+| [RequireBuildingStatus](#RequireBuildingStatus) | Name of building that must have the status |
+| DisplayInResults | `False` if this target must be omitted from results |
+
+Example:
+```
+<Target category="BuildingStatus">
+  <Name>Nuke</Name>
+  <RequireBuildingStatus status="Nuke">Ghost Academy</RequireBuildingStatus>
+</Target>
+```
+
+### BuildingStatusDuration category
+| Subelement | Description |
+| --- | --- |
+| Name | Name of target (status) |
+| [RequireBuildingStatus](#RequireBuildingStatus) | Name of building that must have the status |
+| DisplayInResults | `False` if this target must be omitted from results |
+
+Example:
+```
+<Target category="BuildingStatusDuration">
+  <Name>Constant Probe Production</Name>
+  <DisplayInResults>False</DisplayInResults>
+  <RequireBuildingStatus status="Busy">Nexus</RequireBuildingStatus>
+</Target>
+```
+
+### UnitCount category
+| Subelement | Description |
+| --- | --- |
+| Name | Name of target (unit) |
+| AddUnitCount | Name of unit that counts as target (multiple elements for multiple units) |
+| DisplayInResults | `False` if this target must be omitted from results |
+
+Example: 
+```
+<Target category="UnitCount">
+  <Name>Hellion or Hellbat</Name>
+  <DisplayInResults>False</DisplayInResults>
+  <AddUnitCount>Hellion</AddUnitCount>
+  <AddUnitCount>Hellbat</AddUnitCount>
+</Target>
+```
+
+### UnitAbility category
+| Subelement | Description |
+| --- | --- |
+| Name | Name of target (ability) |
+| [SourceUnit](#SourceUnit) | Name of target (unit) |
+| DisplayInResults | `False` if this target must be omitted from results |
+
+Example:
+```
+<Target category="UnitAbility">
+  <Name>Changelings Available</Name>
+  <SourceUnit energy="50">Overseer</SourceUnit>
+</Target>
+```
+
+### Research category
+| Subelement | Description |
+| --- | --- |
+| Name | Name of target (research) |
+| Research | Name of research that counts as target (multiple elements for multiple research) |
+| DisplayInResults | `False` if this target must be omitted from results |
+
+## RequireBuildingStatus
+| Attribute | Description |
+| --- | --- |
+| status | Name of the required status |
+
+## SourceUnit
+| Attribute | Description |
+| --- | --- |
+| energy | Amount of energy required on the unit |
