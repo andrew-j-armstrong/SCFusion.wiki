@@ -154,8 +154,30 @@ Example:
 | ConsumesLarva | `True` if larva is consumed when unit production starts |
 | [UnitComplete](#UnitComplete) | Name of unit spawned |
 | [AppliesSourceBuildingStatus](#AppliesSourceBuildingStatus) | Name of status to apply to source building (can be used multiple times) |
+| Queue | `Primary` or `Secondary` for buildings with double queues. Default value: `Single` |
 | MineralCost | Amount of minerals spent when unit production starts |
 | GasCost | Amount of gas spent when unit production starts |
+
+### UnitAbility command
+| Subelement | Description |
+| --- | --- |
+| Name | Name of command |
+| AvailableToGeneticAlgorithm | `False` if this command should not be directly used |
+| IsAutoCastAbility| `True` if this command should not be displayed in text output |
+| BuildingRequirement | Name of building required for this command (can be used multiple times) |
+| UnitRequirement | Name of unit required for this command (can be used multiple times) |
+| ResearchRequirement | Name of research required for this command (can be used multiple times) |
+| [BuildingComplete](#BuildingComplete) | Name of building to construct |
+| [UnitComplete](#UnitComplete) | Name of unit to spawn |
+| MineralCost | Amount of minerals spent when unit production starts |
+| GasCost | Amount of gas spent when unit production starts |
+| [SourceUnit](#SourceUnit) | Name of unit applying this ability |
+| [TargetUnit](#TargetUnit) | Name of unit having this ability applied |
+| [TargetBuilding](#TargetBuilding) | Name of building having this ability applied |
+| RequiresTargetBuildingStatusAbsent | Name of status the target building must not have (can be used multiple times) |
+| [AppliesTargetBuildingStatus](#AppliesTargetBuildingStatus) | Name of status to apply to target building (can be used multiple times) |
+| [SpawnTargetBuildingBonusLarvae](#SpawnTargetBuildingBonusLarvae) | Number of larvae to spawn on target building |
+| [MorphSourceUnit](#MorphSourceUnit) | Name of unit replacing current unit |
 
 ## BuildingComplete 
 | Attribute | Description |
@@ -176,7 +198,18 @@ Example:
 ## TargetBuilding
 | Attribute | Description |
 | --- | --- |
-| consume | `True` if target building is consumed when constructed building is finished |
+| consume | `True` if target building is consumed |
+
+## SourceUnit
+| Attribute | Description |
+| --- | --- |
+| consume | `True` if source unit is consumed |
+| energy | Amount of energy spent from source unit |
+
+## TargetUnit
+| Attribute | Description |
+| --- | --- |
+| consume | `True` if target unit is consumed |
 
 ## OccupyWorker
 | Attribute | Description |
@@ -213,6 +246,17 @@ Example:
 | Attribute | Description |
 | --- | --- |
 | travelTime | Number of seconds to wait before worker starts mining |
+
+## SpawnTargetBuildingBonusLarvae
+| Attribute | Description |
+| --- | --- |
+| time | Number of seconds to wait before larvae is spawned |
+
+## MorphSourceUnit
+| Attribute | Description |
+| --- | --- |
+| time | Number of seconds to wait before source unit is replaced |
+
 
 ## Target
 | Attribute | Description |
