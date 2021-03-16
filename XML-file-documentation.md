@@ -218,6 +218,8 @@ Example:
 | AvailableToGeneticAlgorithm | `False` if this command should not be directly used |
 | SubCommand | Name of command |
 
+Note: Each SubCommand should have `AvailableToGeneticAlgorithm` set to `False`.
+
 Example:
 ```
 <Command category="Multi">
