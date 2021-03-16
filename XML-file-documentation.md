@@ -194,6 +194,41 @@ Example:
 | MineralCost | Amount of minerals spent when unit production starts |
 | GasCost | Amount of gas spent when unit production starts |
 
+### Sequence command
+| Subelement | Description |
+| --- | --- |
+| Name | Name of command |
+| AvailableToGeneticAlgorithm | `False` if this command should not be directly used |
+| SubCommand | Name of command |
+
+Example:
+```
+<Command category="Sequence">
+  <Name>Extractor Trick Drone</Name>
+  <SubCommand>Build Extractor</SubCommand>
+  <SubCommand>Build Drone</SubCommand>
+  <SubCommand>Cancel Extractor</SubCommand>
+</Command>
+```
+
+### Multi command
+| Subelement | Description |
+| --- | --- |
+| Name | Name of command |
+| AvailableToGeneticAlgorithm | `False` if this command should not be directly used |
+| SubCommand | Name of command |
+
+Example:
+```
+<Command category="Multi">
+  <Name>Build SCV</Name>
+  <SubCommand>Build SCV From Planetary Fortress</SubCommand>
+  <SubCommand>Build SCV From Orbital Command</SubCommand>
+  <SubCommand>Build SCV From Command Center</SubCommand>
+</Command>
+```
+
+
 ## BuildingComplete 
 | Attribute | Description |
 | --- | --- |
