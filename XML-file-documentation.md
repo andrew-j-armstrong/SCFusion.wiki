@@ -179,6 +179,21 @@ Example:
 | [SpawnTargetBuildingBonusLarvae](#SpawnTargetBuildingBonusLarvae) | Number of larvae to spawn on target building |
 | [MorphSourceUnit](#MorphSourceUnit) | Name of unit replacing current unit |
 
+### Research command
+| Subelement | Description |
+| --- | --- |
+| Name | Name of command |
+| AvailableToGeneticAlgorithm | `False` if this command should not be directly used |
+| BuildingRequirement | Name of building required for this command (can be used multiple times) |
+| ResearchRequirement | Name of research required for this command (can be used multiple times) |
+| [SourceBuilding](#SourceBuilding) | Name of building doing the research |
+| RequiresSourceBuildingStatusAbsent | Name of status the source building must not have (can be used multiple times) |
+| [AppliesSourceBuildingStatus](#AppliesSourceBuildingStatus) | Name of status to apply to source building (can be used multiple times) |
+| [ResearchComplete](#ResearchComplete) | Name of research to complete |
+| Queue | `Primary` or `Secondary` for buildings with double queues. Default value: `Single` |
+| MineralCost | Amount of minerals spent when unit production starts |
+| GasCost | Amount of gas spent when unit production starts |
+
 ## BuildingComplete 
 | Attribute | Description |
 | --- | --- |
@@ -189,6 +204,11 @@ Example:
 | --- | --- |
 | time | Number of seconds to wait before unit is spawned |
 | occupiesSourceBuilding | `True` if source building can modify unit production time (only for BuildUnit command) |
+
+## ResearchComplete
+| Attribute | Description |
+| --- | --- |
+| time | Number of seconds to wait before research is completed |
 
 ## SourceBuilding
 | Attribute | Description |
